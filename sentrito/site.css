@@ -47,7 +47,8 @@ h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-height:
 .hero .icon { width: 128px; height: 128px; margin: 0 auto; border-radius: 29px; }
 .hero h1 { font-size: clamp(40px, 7vw, 76px); max-width: 13em; margin: 36px auto 0; letter-spacing: -0.045em; }
 .hero .lede { font-size: clamp(18px, 2vw, 21px); color: var(--ink-2); max-width: 32em; margin: 24px auto 0; line-height: 1.45; }
-.soon { display: inline-block; margin-top: 36px; padding: 8px 16px; border-radius: 999px; background: rgba(255, 255, 255, 0.06); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font-size: 15px; font-weight: 500; }
+.badge { display: inline-block; line-height: 0; margin-top: 36px; }
+.badge img { height: 52px; width: auto; }
 .contact { padding: 0 0 112px; text-align: center; }
 .contact h2 { font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.03em; margin-top: 14px; }
 .contact p { color: var(--ink-2); font-size: 19px; margin-top: 16px; }
