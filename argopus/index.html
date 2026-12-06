@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Argopus — Argo CD Apps, Syncs &amp; Alerts on iPhone</title>
+	<meta name="description" content="Argopus is an unofficial native iPhone client for Argo CD: applications, resource trees and live logs, sync and roll back. Push alerts and a pod terminal with Argopus Pro.">
+	<link rel="canonical" href="https://znhv.dev/argopus/">
+	<!-- TODO(App Store id): add <meta name="apple-itunes-app" content="app-id=…"> here once the app has its id. -->
+	<meta name="theme-color" content="#0a0a0b">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Argopus">
+	<meta property="og:url" content="https://znhv.dev/argopus/">
+	<meta property="og:title" content="Argopus — Argo CD apps and syncs, native on iPhone">
+	<meta property="og:description" content="Applications, resource trees and live logs, sync and roll back. Push alerts and a pod terminal with Argopus Pro.">
+	<meta property="og:image" content="https://znhv.dev/argopus/img/og.png">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Argopus on iPhone: a Sync Failed notification for checkout-api on the Lock Screen">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" type="image/png" sizes="32x32" href="/argopus/img/favicon-32.png">
+	<link rel="icon" type="image/png" sizes="64x64" href="/argopus/img/favicon-64.png">
+	<link rel="apple-touch-icon" href="/argopus/img/apple-touch-icon.png">
+	<link rel="preload" as="image" href="/argopus/img/apps.webp" fetchpriority="high">
+	<link rel="stylesheet" href="/argopus/site.css">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "MobileApplication",
+				"@id": "https://znhv.dev/argopus/#app",
+				"name": "Argopus",
+				"alternateName": "Argopus — Client for Argo CD",
+				"description": "An unofficial, native iPhone client for Argo CD: applications, resource trees, live logs, sync and rollback, with push notifications and a pod terminal in Argopus Pro.",
+				"url": "https://znhv.dev/argopus/",
+				"operatingSystem": "iOS 26.0 or later",
+				"applicationCategory": "DeveloperApplication",
+				"image": "https://znhv.dev/argopus/img/icon-512.png",
+				"screenshot": [
+					"https://znhv.dev/argopus/img/apps.webp",
+					"https://znhv.dev/argopus/img/tree.webp",
+					"https://znhv.dev/argopus/img/push.webp"
+				],
+				"offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+				"author": { "@type": "Person", "name": "Boris Zhenikhov", "url": "https://znhv.dev/" }
+			},
+			{"@type": "FAQPage", "@id": "https://znhv.dev/argopus/#faq", "mainEntity": [{"@type": "Question", "name": "Is there an Argo CD app for iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Argopus is an independent, native iPhone app for Argo CD, for iOS 26 or later. It connects to the Argo CD servers you already run and draws every screen natively instead of a web view. It is not made by the Argo Project, the Cloud Native Computing Foundation or The Linux Foundation."}}, {"@type": "Question", "name": "Which Argo CD servers does Argopus work with?", "acceptedAnswer": {"@type": "Answer", "text": "Argo CD 3, in your cluster or behind a load balancer, that your iPhone can reach. Argopus is tested with Argo CD 3.6 and 3.7. If your server uses a self-signed certificate, Argopus shows its fingerprint and, once you trust it, accepts that exact certificate for that server only."}}, {"@type": "Question", "name": "Can I get Argo CD notifications as push notifications on iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, with Argopus Pro. Argo CD Notifications sends a webhook to the Argopus relay, which passes it on to your iPhone: sync failures and degraded health by default, and other events if you choose. Argopus gives you the kubectl commands or the GitOps YAML to add to argocd-notifications-cm and argocd-notifications-secret; keys already there stay as they are. Teammates join with an invite link."}}, {"@type": "Question", "name": "Can Argopus change things on my cluster?", "acceptedAnswer": {"@type": "Answer", "text": "Only when you ask it to. You can sync, refresh, roll back, delete and edit applications and resources, run resource actions and, with Argopus Pro, open a terminal in a pod. Every change goes through your Argo CD’s API with your own account, so Argo CD’s RBAC decides what you’re allowed to do."}}, {"@type": "Question", "name": "How do I sign in to my Argo CD?", "acceptedAnswer": {"@type": "Answer", "text": "With a username and password, an account or project token, SSO through Dex or your OIDC provider (the way argocd login --sso does it), the sign-in page of a proxy in front of Argo CD, or anonymously if your server allows it. Credentials are stored in the iOS Keychain. To look around first, tap Try the Demo: it runs on a built-in snapshot of the public Argo CD demo, offline, and nothing you do there reaches a real server."}}, {"@type": "Question", "name": "Is my data private?", "acceptedAnswer": {"@type": "Answer", "text": "Argopus has no account and no tracking: requests go straight from your iPhone to your Argo CD. It sends the developer crash reports and anonymous usage counts — never tokens, error text, server addresses, or the names of your apps, projects, clusters and repositories — and you can turn that off in Settings › Analytics. Argopus Pro’s push relay stores push tokens, a random channel ID, the notification filters you choose and your subscription status, and never receives your server’s address or credentials."}}, {"@type": "Question", "name": "How much does Argopus cost?", "acceptedAnswer": {"@type": "Answer", "text": "Argopus is free for one Argo CD server, with syncs, rollbacks, logs and editing included. Argopus Pro adds push notifications, the pod terminal and any number of servers, for $3.99 a month with a 1-week free trial or $19.99 a year with a 2-week free trial (US prices)."}}]}
+		]
+	}
+	</script>
+</head>
+<body>
+
+<header class="nav">
+	<div class="wrap">
+		<a class="brand" href="/argopus/"><img src="/argopus/img/icon-128.png" alt="" width="28" height="28">Argopus</a>
+		<nav aria-label="Sections">
+			<a href="#features">Features</a>
+			<a href="#pro">Argopus Pro</a>
+			<a href="#faq">FAQ</a>
+		</nav>
+		<!-- TODO(App Store id): add <a class="get" href="https://apps.apple.com/app/id…">Download</a> here. -->
+	</div>
+</header>
+
+<main>
+	<section class="hero">
+		<div class="wrap">
+			<a class="new" href="#pro"><span class="chip">Pro</span>A push the moment a sync fails<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4.5 2.5 8 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+			<h1>Your Argo CD apps, <span class="accent">native on iPhone.</span></h1>
+			<p class="lede">Connect the Argo CD you already run. See every application’s health and sync status, walk its resource tree, follow pod logs, and sync or roll back when it matters.</p>
+			<!-- TODO(App Store id): replace with <a class="badge" href="https://apps.apple.com/app/id…"><img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us" alt="Download on the App Store" width="156" height="52"></a>, and add "downloadUrl"/"installUrl" to the JSON-LD above. -->
+			<p class="soon">Coming soon to the App Store</p>
+		</div>
+		<div class="stage">
+			<div class="phone"><img src="/argopus/img/apps.webp" alt="Argopus showing the Applications list with each app’s health and sync status" width="603" height="1311" fetchpriority="high"></div>
+		</div>
+	</section>
+
+	<section class="section" id="features">
+		<div class="wrap">
+			<div class="head">
+				<span class="eyebrow">The free app</span>
+				<h2>Everything in your Argo CD. Nothing in a web view.</h2>
+				<p>Argopus talks to the Argo CD API directly and draws every screen natively: applications, ApplicationSets, resources, diffs, history and settings.</p>
+			</div>
+			<div class="trio four">
+				<figure>
+					<div class="phone"><img src="/argopus/img/tree.webp" alt="An application’s resource tree, from Deployment to ReplicaSet to Pods, with health and sync status" width="603" height="1311" loading="lazy"></div>
+					<h3>See the whole tree</h3>
+					<p>Every resource an application owns, with its health and sync status, from Deployment down to Pod.</p>
+				</figure>
+				<figure>
+					<div class="phone"><img src="/argopus/img/sync.webp" alt="The Sync sheet with Prune, Dry Run, Apply Only and Force options" width="603" height="1311" loading="lazy"></div>
+					<h3>Sync with care</h3>
+					<p>Sync with the options you know from the web UI, or roll back to an earlier revision. Nothing runs until you confirm.</p>
+				</figure>
+				<figure>
+					<div class="phone"><img src="/argopus/img/logs.webp" alt="Live logs of a pod, following new lines as they arrive" width="603" height="1311" loading="lazy"></div>
+					<h3>Follow logs live</h3>
+					<p>Stream a pod’s logs as they’re written, switch containers, look at the previous one, and search.</p>
+				</figure>
+				<figure>
+					<div class="phone"><img src="/argopus/img/signin.webp" alt="Add Server: the address of an Argo CD server and the ways to sign in, including SSO" width="603" height="1311" loading="lazy"></div>
+					<h3>Sign in your way</h3>
+					<p>A password, an account or project token, or SSO through Dex or your OIDC provider. Secrets stay in the Keychain.</p>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="section pro" id="pro">
+		<div class="wrap">
+			<div class="head">
+				<span class="eyebrow">Argopus Pro</span>
+				<h2>Know when it breaks. <span class="accent">Fix it from anywhere.</span></h2>
+				<p>Hear about a failed sync before anyone asks, get into a pod when you need to, and keep all your Argo CD servers in one list.</p>
+			</div>
+			<div class="bento">
+				<article class="card">
+					<span class="eyebrow">Instant alerts</span>
+					<h3>A push the moment a sync fails</h3>
+					<p>Argo CD Notifications sends sync failures and degraded health straight to your Lock Screen. Pick events, projects or just your favorites, set quiet hours, and invite your team.</p>
+					<div class="shot bottom">
+						<div class="phone"><img src="/argopus/img/push.webp" alt="iPhone Lock Screen with Argopus notifications: Sync Failed and Degraded applications" width="603" height="1311" loading="lazy"></div>
+					</div>
+				</article>
+				<article class="card">
+					<span class="eyebrow">Pod terminal</span>
+					<h3>A shell in any pod</h3>
+					<p>Open a terminal in a running container, right from the resource tree, wherever your Argo CD allows exec.</p>
+					<div class="shot top">
+						<div class="phone"><img src="/argopus/img/terminal.webp" alt="A terminal session in a pod’s container" width="603" height="1311" loading="lazy"></div>
+					</div>
+				</article>
+			</div>
+			<p class="price"><b>$3.99</b> a month or <b>$19.99</b> a year, with a free trial.</p>
+			<p class="fine">US prices; the App Store shows yours. Free trial for new subscribers: 1 week with Monthly, 2 weeks with Annual. Renews automatically unless turned off at least 24 hours before the period ends. <a href="/argopus/terms">Terms of Use</a> · <a href="/argopus/privacy">Privacy Policy</a></p>
+		</div>
+	</section>
+
+	<section class="section faq" id="faq">
+		<div class="narrow">
+			<div class="head" style="margin-bottom: 48px">
+				<span class="eyebrow">FAQ</span>
+				<h2>Questions, answered.</h2>
+			</div>
+			<details><summary>Is there an Argo CD app for iPhone?</summary><p>Yes. Argopus is an independent, native iPhone app for Argo CD, for iOS 26 or later. It connects to the Argo CD servers you already run and draws every screen natively instead of a web view. It is not made by the Argo Project, the Cloud Native Computing Foundation or The Linux Foundation.</p></details>
+			<details><summary>Which Argo CD servers does Argopus work with?</summary><p>Argo CD 3, in your cluster or behind a load balancer, that your iPhone can reach. Argopus is tested with Argo CD 3.6 and 3.7. If your server uses a self-signed certificate, Argopus shows its fingerprint and, once you trust it, accepts that exact certificate for that server only.</p></details>
+			<details><summary>Can I get Argo CD notifications as push notifications on iPhone?</summary><p>Yes, with Argopus Pro. Argo CD Notifications sends a webhook to the Argopus relay, which passes it on to your iPhone: sync failures and degraded health by default, and other events if you choose. Argopus gives you the kubectl commands or the GitOps YAML to add to <code>argocd-notifications-cm</code> and <code>argocd-notifications-secret</code>; keys already there stay as they are. Teammates join with an invite link.</p></details>
+			<details><summary>Can Argopus change things on my cluster?</summary><p>Only when you ask it to. You can sync, refresh, roll back, delete and edit applications and resources, run resource actions and, with Argopus Pro, open a terminal in a pod. Every change goes through your Argo CD’s API with your own account, so Argo CD’s RBAC decides what you’re allowed to do.</p></details>
+			<details><summary>How do I sign in to my Argo CD?</summary><p>With a username and password, an account or project token, SSO through Dex or your OIDC provider (the way <code>argocd login --sso</code> does it), the sign-in page of a proxy in front of Argo CD, or anonymously if your server allows it. Credentials are stored in the iOS Keychain. To look around first, tap Try the Demo: it runs on a built-in snapshot of the public Argo CD demo, offline, and nothing you do there reaches a real server.</p></details>
+			<details><summary>Is my data private?</summary><p>Argopus has no account and no tracking: requests go straight from your iPhone to your Argo CD. It sends the developer crash reports and anonymous usage counts — never tokens, error text, server addresses, or the names of your apps, projects, clusters and repositories — and you can turn that off in Settings › Analytics. Argopus Pro’s push relay stores push tokens, a random channel ID, the notification filters you choose and your subscription status, and never receives your server’s address or credentials.</p></details>
+			<details><summary>How much does Argopus cost?</summary><p>Argopus is free for one Argo CD server, with syncs, rollbacks, logs and editing included. Argopus Pro adds push notifications, the pod terminal and any number of servers, for $3.99 a month with a 1-week free trial or $19.99 a year with a 2-week free trial (US prices).</p></details>
+		</div>
+	</section>
+
+	<section class="final">
+		<div class="wrap">
+			<img class="icon" src="/argopus/img/icon-512.png" alt="Argopus app icon" width="108" height="108" loading="lazy">
+			<h2>Know when it breaks. <span class="accent">Fix it from anywhere.</span></h2>
+			<p>Free for iPhone. Questions? Write to <a href="mailto:argopus@znhv.dev">argopus@znhv.dev</a>.</p>
+			<!-- TODO(App Store id): replace with the App Store badge. -->
+			<p class="soon">Coming soon to the App Store</p>
+		</div>
+	</section>
+</main>
+
+<footer class="foot">
+	<div class="wrap">
+		<nav aria-label="Footer">
+			<a href="/argopus/">Argopus</a>
+			<a href="/argopus/privacy">Privacy Policy</a>
+			<a href="/argopus/terms">Terms of Use</a>
+			<a href="mailto:argopus@znhv.dev">argopus@znhv.dev</a>
+		</nav>
+		<p>Argopus is an unofficial client for Argo CD. Argo® is a registered trademark of The Linux Foundation. Not affiliated with or endorsed by The Linux Foundation, the Cloud Native Computing Foundation or the Argo Project.</p>
+		<p>© 2026 Boris Zhenikhov</p>
+	</div>
+</footer>
+
+</body>
+</html>
