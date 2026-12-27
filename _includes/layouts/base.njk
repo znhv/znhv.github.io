@@ -1,0 +1,30 @@
+<!doctype html>
+<html {% if section %} data-current="{{ section }}"{% endif %} lang="{{ metadata.language }}">
+
+	{% include "components/head.njk" %}
+
+	<body>
+
+		<header>
+			{# One-line menu after ilyabirman.ru: the current item is bold text, not a link; a project page marks Projects as its parent #}
+			{%- set items = [["/projects/", "projects"], ["/contacts/", "contacts"]] %}
+			<nav class="menu">
+				{%- if page.url == "/" %}<b class="menu-home">znhv</b>
+				{%- else %}<a class="menu-home" href="{{ '/' | url }}">znhv</a>{% endif %}
+				{%- for item in items %}
+				{%- if page.url == item[0] %}<b>{{ item[1] }}</b>
+				{%- elif item[0] == "/projects/" and "/projects/" in page.inputPath %}<a class="menu-parent" href="{{ item[0] | url }}">{{ item[1] }}</a>
+				{%- else %}<a href="{{ item[0] | url }}">{{ item[1] }}</a>{% endif %}
+				{%- endfor %}
+			</nav>
+		</header>
+
+		<main>
+			{{ content | safe }}
+		</main>
+
+		{% include "components/footer.njk" %}
+
+	</body>
+
+</html>

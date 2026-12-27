@@ -1,0 +1,46 @@
+{# Privacy Policy and Terms pages take the name and icons of their app from appName and appUrl #}
+{% set iconsUrl = page.url if app else appUrl %}
+{% set publicUrl = page.url | replace(".html", "") if page.url else "" %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ metaTitle or title or metadata.title }}</title>
+  <meta name="description" content="{{ description or metadata.description }}">
+  {%- if page.url and page.url != "/404.html" %}
+  <link rel="canonical" href="{{ metadata.url }}{{ publicUrl }}">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ title if app else (appName or metadata.title) }}">
+  <meta property="og:url" content="{{ metadata.url }}{{ publicUrl }}">
+  <meta property="og:title" content="{{ ogTitle or metaTitle or title or metadata.title }}">
+  <meta property="og:description" content="{{ ogDescription or description or metadata.description }}">
+  {%- if ogImage %}
+  <meta property="og:image" content="{{ metadata.url }}{{ ogImage }}">
+  {%- if ogImageAlt %}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ogImageAlt }}">
+  {%- endif %}
+  <meta name="twitter:card" content="{{ 'summary_large_image' if ogImageAlt else 'summary' }}">
+  {%- endif %}
+  {%- endif %}
+  {%- if appStoreId %}
+  <meta name="apple-itunes-app" content="app-id={{ appStoreId }}">
+  {%- endif %}
+  {%- if iconsUrl %}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ iconsUrl }}img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ iconsUrl }}img/favicon-64.png">
+  <link rel="apple-touch-icon" href="{{ iconsUrl }}img/apple-touch-icon.png">
+  {%- else %}
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  {%- endif %}
+  {%- if schema %}
+  <script type="application/ld+json">{{ schema | dump | safe }}</script>
+  {%- endif %}
+  {%- if faq %}
+  <script type="application/ld+json">{{ faq | faqSchema | dump | safe }}</script>
+  {%- endif %}
+  {% set css %}
+    {% include "assets/css/inline.css" %}
+  {% endset %}
+  <style>{{ css | cssmin | safe }}</style>
+</head>

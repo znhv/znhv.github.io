@@ -1,0 +1,239 @@
+:root {
+	/* Colors after ilyabirman.ru and maximilyahov.ru */
+	--text: #000;
+	--primary: #0060a0;
+	--hover: #d04000;
+	--background: #fff;
+}
+
+*, *:before, *:after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+	padding: 0;
+	margin: 0;
+	font-family: "Avenir", "Avenir Next", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+body {
+	display: grid;
+	height: 100vh;
+	grid-template-rows: auto 1fr auto;
+	background-color: var(--background);
+	color: var(--text);
+}
+
+main {
+	max-width: 37.5em;
+}
+
+p,
+pre,
+code {
+	line-height: 1.5;
+}
+
+a[href],
+a[href]:visited {
+	color: var(--primary);
+	text-decoration: none;
+	border-bottom: 1px solid rgba(0, 96, 160, .2);
+}
+
+a[href]:hover {
+	color: var(--hover);
+	border-bottom-color: rgba(208, 64, 0, .2);
+}
+
+/* Header menu */
+.menu {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: .25em 1.25em;
+	font-size: .875rem;
+}
+
+.menu a[href] {
+	border-bottom: 0;
+}
+
+.menu .menu-home {
+	font-weight: bold;
+	color: var(--text);
+}
+
+.menu b:not(.menu-home),
+.menu a[href].menu-parent {
+	font-weight: bold;
+	color: var(--hover);
+}
+
+.menu a[href].menu-parent {
+	border-bottom: 1px solid currentColor;
+}
+
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+header,
+main,
+footer {
+	padding: 1em;
+}
+
+main {
+	padding-bottom: 2em;
+}
+
+main :first-child {
+	margin-top: 0;
+}
+
+pre {
+	font-size: 14px;
+	direction: ltr;
+	text-align: left;
+	white-space: pre;
+	word-spacing: normal;
+	word-break: normal;
+	-moz-tab-size: 2;
+	tab-size: 2;
+	-webkit-hyphens: none;
+	-moz-hyphens: none;
+	-ms-hyphens: none;
+	hyphens: none;
+	padding: 1em;
+	margin: .5em 0;
+}
+
+@media screen and (min-width:768px) {
+	:root {
+		font-size: 1.1rem;
+	}
+}
+
+img[src*=".webp"] {
+	max-width: min(100%, 320px);
+}
+
+/* Project cards: a row with the icon on the left on phones, three columns with the icon on top from 640px */
+.cards {
+	display: grid;
+	gap: .75em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+a.card[href] {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 1em;
+	height: 100%;
+	padding: 1em;
+	border: 1px solid rgba(0, 0, 0, .15);
+	border-radius: 4px;
+	color: var(--text);
+}
+
+a.card[href]:hover {
+	border-color: var(--hover);
+}
+
+.card picture {
+	grid-row: span 2;
+}
+
+.card img {
+	display: block;
+	width: 56px;
+	height: 56px;
+	border-radius: 22%;
+}
+
+.card b {
+	align-self: end;
+	color: var(--primary);
+}
+
+.card:hover b {
+	color: var(--hover);
+}
+
+.card span {
+	font-size: .875rem;
+	line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+	.cards {
+		grid-template-columns: repeat(3, 1fr);
+	}
+
+	a.card[href] {
+		grid-template-columns: 1fr;
+		align-content: start;
+		row-gap: .25em;
+	}
+
+	.card picture {
+		grid-row: auto;
+		margin-bottom: .5em;
+	}
+}
+
+/* Footer after ilyabirman.ru: hairline, his beige-grey, darkened to 4.5:1 contrast for small text */
+footer {
+	margin-top: 3em;
+	font-size: .875rem;
+}
+
+.footer-contacts {
+	padding-top: .75em;
+	border-top: 1px solid rgba(0, 0, 0, .15);
+	color: #756c60;
+}
+
+.footer-contacts p {
+	margin: 0;
+}
+
+.footer-contacts a[href] {
+	color: inherit;
+	border-bottom-color: rgba(117, 108, 96, .3);
+}
+
+/* Button link, from the {% button %} shortcode; sizes copied from .button.big.action on ilyabirman.ru
+   (font .85 of the line, padding .28/.8/.3 of the line, 4px radius); background ≈ Pantone 2027 Aqua Splash */
+a.button {
+	--line: 30px;
+	display: inline-block;
+	padding: 8px calc(.8 * var(--line)) 9px;
+	border: 0;
+	border-radius: 4px;
+	background: #85ced1;
+	color: #000;
+	font-size: calc(.85 * var(--line));
+	line-height: var(--line);
+	font-weight: normal;
+	box-shadow: inset 0 0 100px rgba(0, 0, 0, 0);
+	transition: box-shadow .33s ease-out;
+}
+
+@media (min-width: 640px) {
+	a.button {
+		--line: 36px;
+		padding: 10px calc(.8 * var(--line)) 11px;
+	}
+}
+
+a.button:hover {
+	color: #000;
+	box-shadow: inset 0 0 100px rgba(0, 0, 0, .12);
+	transition: none;
+}

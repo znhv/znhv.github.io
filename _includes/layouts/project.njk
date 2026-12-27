@@ -1,0 +1,10 @@
+---
+layout: layouts/base.njk
+section: project
+---
+<h1>{{ title }}</h1>
+
+{{ content | safe }}
+
+<h2>More apps</h2>
+{% include "components/project-cards.njk" %}

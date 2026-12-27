@@ -1,0 +1,5 @@
+{
+  "layout": "layouts/page.njk",
+  "ogImage": "/og.png",
+  "ogImageAlt": "Boris Zhenikhov, DevOps engineer, with the icons of Grafium, Sentrito and Argim"
+}

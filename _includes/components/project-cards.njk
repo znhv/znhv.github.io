@@ -1,0 +1,12 @@
+{# All projects; on a project's own page, all the others. Those cards sit at the bottom, so their icons load lazily #}
+<ul class="cards">
+{%- for p in collections.projects %}
+{%- if p.url != page.url %}
+  <li><a class="card" href="{{ p.url | url }}">
+    <img src="{{ p.url }}img/icon-128.png" alt="" loading="{{ 'lazy' if app else 'eager' }}">
+    <b>{{ p.data.title }}</b>
+    <span>{{ p.data.summary }}</span>
+  </a></li>
+{%- endif %}
+{%- endfor %}
+</ul>
