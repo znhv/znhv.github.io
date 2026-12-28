@@ -40,7 +40,7 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addShortcode("button", (text, url) => `<a class="button" href="${url}">${text}</a>`);
 
   // Files served as they are: images and icons.
-  for (const path of ["grafium", "sentrito", "argopus", "favicon.svg", "og.png", "robots.txt", "sitemap.xml", "CNAME"]) {
+  for (const path of ["grafium", "sentrito", "argopus", "favicon.jpg", "og.png", "robots.txt", "sitemap.xml", "CNAME"]) {
     eleventyConfig.addPassthroughCopy(path);
   }
 
