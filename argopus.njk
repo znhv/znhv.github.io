@@ -1,0 +1,26 @@
+---
+# Argim was called Argopus: the app and App Store Connect link to these addresses, so they must keep working.
+# GitHub Pages has no server redirects; Google treats an instant meta refresh as a permanent one.
+pagination:
+  data: redirects
+  size: 1
+  alias: redirect
+redirects:
+  - { from: /argopus/index.html, to: /argim/ }
+  - { from: /argopus/privacy.html, to: /argim/privacy }
+  - { from: /argopus/terms.html, to: /argim/terms }
+permalink: "{{ redirect.from }}"
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Argim</title>
+  <meta http-equiv="refresh" content="0; url={{ metadata.url }}{{ redirect.to }}">
+  <link rel="canonical" href="{{ metadata.url }}{{ redirect.to }}">
+</head>
+<body>
+  <p>This page has moved to <a href="{{ redirect.to }}">{{ metadata.url }}{{ redirect.to }}</a>.</p>
+</body>
+</html>

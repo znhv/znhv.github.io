@@ -2,30 +2,29 @@
 title: Argim
 summary: iOS client for Argo CD
 order: 4
-# The address stays at /argopus: the app and App Store Connect link to it.
-permalink: /argopus/
+permalink: /argim/
 app: true
 metaTitle: Argim — Argo CD Apps, Syncs & Alerts on iPhone
 description: "Argim is an unofficial native iPhone client for Argo CD: applications, resource trees and live logs, sync and roll back. Push alerts and a pod terminal with Argim Pro."
 ogTitle: Argim — Argo CD apps and syncs, native on iPhone
 ogDescription: Applications, resource trees and live logs, sync and roll back. Push alerts and a pod terminal with Argim Pro.
-ogImage: /argopus/img/og.png
+ogImage: /argim/img/og.png
 ogImageAlt: "Argim on iPhone: a Sync Failed notification for checkout-api on the Lock Screen"
 schema:
   "@context": https://schema.org
   "@type": MobileApplication
-  "@id": https://znhv.dev/argopus/#app
+  "@id": https://znhv.dev/argim/#app
   name: Argim
   alternateName: Argim for Argo CD
   description: "An unofficial, native iPhone client for Argo CD: applications, resource trees, live logs, sync and rollback, with push notifications and a pod terminal in Argim Pro."
-  url: https://znhv.dev/argopus/
+  url: https://znhv.dev/argim/
   operatingSystem: iOS 26.0 or later
   applicationCategory: DeveloperApplication
-  image: https://znhv.dev/argopus/img/icon-512.png
+  image: https://znhv.dev/argim/img/icon-512.png
   screenshot:
-    - https://znhv.dev/argopus/img/apps.webp
-    - https://znhv.dev/argopus/img/tree.webp
-    - https://znhv.dev/argopus/img/push.webp
+    - https://znhv.dev/argim/img/apps.webp
+    - https://znhv.dev/argim/img/tree.webp
+    - https://znhv.dev/argim/img/push.webp
   offers: { "@type": Offer, price: "0", priceCurrency: USD }
   author: { "@type": Person, name: Boris Zhenikhov, url: "https://znhv.dev/" }
 faq:
@@ -49,7 +48,7 @@ Connect the Argo CD you already run. See every application’s health and sync s
 
 Coming soon to the App Store.
 
-<img src="/argopus/img/apps.webp" alt="Argim application list" loading="eager">
+<img src="/argim/img/apps.webp" alt="Argim application list" loading="eager">
 
 <h2 id="features">Everything in your Argo CD. Nothing in a web view.</h2>
 
@@ -59,19 +58,19 @@ Argim talks to the Argo CD API directly and draws every screen natively: applica
 
 Every resource an application owns, with its health and sync status, from Deployment down to Pod.
 
-![Resource tree](/argopus/img/tree.webp)
+![Resource tree](/argim/img/tree.webp)
 
 ### Sync with care
 
 Sync with the options you know from the web UI, or roll back to an earlier revision. Nothing runs until you confirm.
 
-![Sync options](/argopus/img/sync.webp)
+![Sync options](/argim/img/sync.webp)
 
 ### Follow logs live
 
 Stream a pod’s logs as they’re written, switch containers, look at the previous one, and search.
 
-![Pod logs](/argopus/img/logs.webp)
+![Pod logs](/argim/img/logs.webp)
 
 <h2 id="pro">Argim Pro</h2>
 
@@ -81,13 +80,13 @@ Hear about a failed sync before anyone asks, get into a pod when you need to, an
 
 Argo CD Notifications sends sync failures and degraded health straight to your Lock Screen. Pick events, projects or just your favorites, set quiet hours, and invite your team.
 
-![iPhone Lock Screen with Argim notifications: Sync Failed and Degraded applications](/argopus/img/push.webp)
+![iPhone Lock Screen with Argim notifications: Sync Failed and Degraded applications](/argim/img/push.webp)
 
 ### A shell in any pod
 
 Open a terminal in a running container, right from the resource tree, wherever your Argo CD allows exec.
 
-![A terminal session in a pod’s container](/argopus/img/terminal.webp)
+![A terminal session in a pod’s container](/argim/img/terminal.webp)
 
 **$3.99** a month or **$19.99** a year, with a free trial.
 
@@ -99,6 +98,6 @@ Open a terminal in a running container, right from the resource tree, wherever y
 
 {{ item.a }}
 
-{% endfor %}[Privacy Policy](/argopus/privacy) · [Terms of Use](/argopus/terms) · [argim@znhv.dev](mailto:argim@znhv.dev)
+{% endfor %}[Privacy Policy](/argim/privacy) · [Terms of Use](/argim/terms) · [argim@znhv.dev](mailto:argim@znhv.dev)
 
 <small>Argim is an unofficial client for Argo CD. Argo® is a registered trademark of The Linux Foundation. Not affiliated with or endorsed by The Linux Foundation, the Cloud Native Computing Foundation or the Argo Project.</small>
